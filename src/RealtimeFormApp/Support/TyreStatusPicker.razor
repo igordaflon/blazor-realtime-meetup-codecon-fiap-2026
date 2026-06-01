@@ -1,0 +1,19 @@
+@using System.Linq.Expressions
+@using Microsoft.AspNetCore.Components.Forms
+<InputSelect class="w-full mt-2 px-3 py-1 rounded-md shadow-md focus:outline focus:outline-2 focus:outline-blue-500" Value="@Value" ValueChanged="@ValueChanged" ValueExpression="@ValueExpression">
+    <option value=""></option>
+    <option value="@(StatusPneu.NecessitaSubstituicao)">Necessita de Substituição</option>
+    <option value="@(StatusPneu.Gasto)">Gasto</option>
+    <option value="@(StatusPneu.Bom)">Bom</option>
+    <option value="@(StatusPneu.Novo)">Novo</option>
+</InputSelect>
+@code {
+    [Parameter]
+    public StatusPneu? Value { get; set; }
+
+    [Parameter]
+    public EventCallback<StatusPneu?> ValueChanged { get; set; }
+
+    [Parameter]
+    public Expression<Func<StatusPneu?>>? ValueExpression { get; set; }
+}
